@@ -1,0 +1,34 @@
+package com.survivalcoding.pokemon.presentation.pokemon
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+
+@Composable
+fun PokemonRoot(
+    modifier: Modifier = Modifier,
+    viewModel: PokemonViewModel = viewModel(
+        factory = PokemonViewModel.Factory,
+    ),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        if (state.isLoading) {
+            Text("로딩 중...")
+        } else {
+            PokemonScreen(
+                pokemons = state.pokemons,
+            )
+        }
+    }
+}

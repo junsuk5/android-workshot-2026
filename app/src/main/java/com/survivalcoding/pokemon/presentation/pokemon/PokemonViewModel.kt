@@ -7,16 +7,16 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.survivalcoding.pokemon.PokemonApp
-import com.survivalcoding.pokemon.data.model.Pokemon
 import com.survivalcoding.pokemon.data.repository.PokemonRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class PokemonViewModel(
     private val pokemonRepository: PokemonRepository,
-): ViewModel() {
-    private val _state = MutableStateFlow<List<Pokemon>>(emptyList())
+) : ViewModel() {
+    private val _state = MutableStateFlow(PokemonState())
     val state = _state.asStateFlow()
 
     // 초기화 후 실행
@@ -26,8 +26,19 @@ class PokemonViewModel(
 
     fun fetchPokemons() {
         viewModelScope.launch {
+            _state.update {
+                it.copy(
+                    isLoading = true,
+                )
+            }
+
             val pokemons = pokemonRepository.getPokemons()
-            _state.value = pokemons
+            _state.update {
+                it.copy(
+                    pokemons = pokemons,
+                    isLoading = false,
+                )
+            }
         }
     }
 

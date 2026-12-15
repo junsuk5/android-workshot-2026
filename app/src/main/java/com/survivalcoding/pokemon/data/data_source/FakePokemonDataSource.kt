@@ -5,6 +5,7 @@ import com.survivalcoding.pokemon.data.dto.PokemonListResponse
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * 정상 데이터를 주는 가짜 DataSource.
@@ -111,6 +112,8 @@ class FakePokemonDataSource : PokemonDataSource {
     }
 
     override suspend fun getPokemons(): Response<PokemonListResponse> {
+        delay(2000.milliseconds)
+
         val pokemons = Json.decodeFromString<PokemonListResponse>(pokemons)
 
         return Response(
