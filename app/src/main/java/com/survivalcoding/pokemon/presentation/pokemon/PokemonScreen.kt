@@ -22,6 +22,7 @@ import com.survivalcoding.pokemon.presentation.component.PokemonCard
 fun PokemonScreen(
     modifier: Modifier = Modifier,
     pokemons: List<Pokemon>,
+    onPokemonClick: (Pokemon) -> Unit = {},
 ) {
     Box(
         modifier = modifier.fillMaxSize(),
@@ -38,10 +39,8 @@ fun PokemonScreen(
                 items = pokemons,
             ) {
                 PokemonCard(
-                    pokemon = Pokemon(
-                        name = it.name,
-                        imageUrl = it.imageUrl,
-                    )
+                    pokemon = it,
+                    onClick = { onPokemonClick(it) },
                 )
             }
         }

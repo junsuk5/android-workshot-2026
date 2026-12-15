@@ -9,10 +9,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.survivalcoding.pokemon.data.model.Pokemon
 
 @Composable
 fun PokemonRoot(
     modifier: Modifier = Modifier,
+    onPokemonClick: (Pokemon) -> Unit = {},
     viewModel: PokemonViewModel = viewModel(
         factory = PokemonViewModel.Factory,
     ),
@@ -28,6 +30,7 @@ fun PokemonRoot(
         } else {
             PokemonScreen(
                 pokemons = state.pokemons,
+                onPokemonClick = onPokemonClick,
             )
         }
     }
