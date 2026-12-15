@@ -62,25 +62,6 @@ fun Greeting(name: String) {
     Text("Hello $name")
 }
 
-@Composable
-fun PokemonCard(pokemon: Pokemon) {
-    Column {
-        Text(pokemon.name)
-        Text(pokemon.imageUrl)
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun PokemonCardPreview() {
-    PokemonCard(
-        pokemon = Pokemon(
-            name = "eevee",
-            imageUrl = "몰라"
-        )
-    )
-}
-
 // prev
 @Preview(showBackground = true)
 @Composable
