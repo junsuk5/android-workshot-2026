@@ -13,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.survivalcoding.pokemon.presentation.component.BigButton
 import com.survivalcoding.pokemon.presentation.component.Greeting
 import com.survivalcoding.pokemon.ui.theme.PokemonTheme
 
@@ -23,11 +25,16 @@ class MainActivity : ComponentActivity() {
         setContent {
             // 내용
             Box(
-                modifier = Modifier
-                    .fillMaxSize(),
+                modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                Greeting("홍길동")
+                BigButton(
+                    modifier = Modifier.padding(24.dp),
+                    text = "Big Button",
+                    onClick = {
+
+                    }
+                )
             }
         }
     }
