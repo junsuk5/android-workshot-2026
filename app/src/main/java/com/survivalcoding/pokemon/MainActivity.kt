@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.survivalcoding.pokemon.presentation.component.BigButton
 import com.survivalcoding.pokemon.presentation.component.Counter
 import com.survivalcoding.pokemon.presentation.component.Greeting
+import com.survivalcoding.pokemon.presentation.pokemon.PokemonRoot
 import com.survivalcoding.pokemon.presentation.pokemon.PokemonScreen
 import com.survivalcoding.pokemon.ui.theme.PokemonTheme
 
@@ -27,7 +28,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             // 내용
-            PokemonScreen()
+            PokemonRoot()
         }
     }
 }

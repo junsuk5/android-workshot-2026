@@ -1,6 +1,7 @@
 package com.survivalcoding.pokemon.data.mapper
 
 import com.survivalcoding.pokemon.data.dto.PokemonDto
+import com.survivalcoding.pokemon.data.dto.PokemonResultDto
 import com.survivalcoding.pokemon.data.model.Pokemon
 
 fun PokemonDto.toModel(): Pokemon {
@@ -10,5 +11,12 @@ fun PokemonDto.toModel(): Pokemon {
             ?.officialArtwork
             ?.frontDefault
             ?: "Unknown",
+    )
+}
+
+fun PokemonResultDto.toModel(): Pokemon {
+    return Pokemon(
+        name = name ?: "Unknown",
+        imageUrl = url ?: "",
     )
 }

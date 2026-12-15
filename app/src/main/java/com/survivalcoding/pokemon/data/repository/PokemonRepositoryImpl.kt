@@ -1,11 +1,11 @@
 package com.survivalcoding.pokemon.data.repository
 
-import kotlinx.coroutines.TimeoutCancellationException
 import com.survivalcoding.pokemon.data.core.NetworkError
 import com.survivalcoding.pokemon.data.core.Result
 import com.survivalcoding.pokemon.data.data_source.PokemonDataSource
 import com.survivalcoding.pokemon.data.mapper.toModel
 import com.survivalcoding.pokemon.data.model.Pokemon
+import kotlinx.coroutines.TimeoutCancellationException
 import java.net.SocketException
 
 class PokemonRepositoryImpl(
@@ -13,7 +13,14 @@ class PokemonRepositoryImpl(
 ) : PokemonRepository {
 
     override suspend fun getPokemons(): List<Pokemon> {
-        TODO("Not yet implemented")
+        val response = dataSource.getPokemons()
+
+        if (!response.isSuccessful) {
+            return emptyList()
+        }
+
+        return response.body.results
+            ?.map { dto -> dto.toModel() } ?: emptyList()
     }
 
     override suspend fun getPokemon(name: String): Result<Pokemon, NetworkError> {

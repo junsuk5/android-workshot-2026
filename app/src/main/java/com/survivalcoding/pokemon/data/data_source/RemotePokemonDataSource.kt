@@ -1,5 +1,8 @@
 package com.survivalcoding.pokemon.data.data_source
 
+import com.survivalcoding.pokemon.data.dto.PokemonDto
+import com.survivalcoding.pokemon.data.dto.PokemonListResponse
+import com.survivalcoding.pokemon.data.network.HttpClientFactory
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
@@ -7,8 +10,6 @@ import io.ktor.http.isSuccess
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import com.survivalcoding.pokemon.data.dto.PokemonDto
-import com.survivalcoding.pokemon.data.network.HttpClientFactory
 import java.net.SocketException
 import java.nio.channels.UnresolvedAddressException
 
@@ -45,6 +46,23 @@ class RemotePokemonDataSource(
             // 인터넷이 끊기면 DNS 조회부터 실패한다 -> Repository 에서 NO_INTERNET 처리
             throw SocketException("호스트를 찾을 수 없습니다: ${e.message}")
         }
+    }
+
+    override suspend fun getPokemons(): Response<PokemonListResponse> {
+        val response = client.get("$BASE_URL/pokemon?limit20")
+
+        val body = if (response.status.isSuccess()) {
+            json.decodeFromString<PokemonListResponse>(response.bodyAsText())
+        } else {
+            PokemonListResponse()
+        }
+
+        return Response(
+            statusCode = response.status.value,
+            headers = response.headers.entries()
+                .associate { (key, values) -> key to values.joinToString(",") },
+            body = body,
+        )
     }
 
     companion object {
