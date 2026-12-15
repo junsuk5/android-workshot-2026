@@ -66,7 +66,7 @@ private fun BigButtonPreview() {
     BigButton(
         text = "빅 버튼",
         onClick = {
-
+            println("클릭!!!")
         }
     )
 }

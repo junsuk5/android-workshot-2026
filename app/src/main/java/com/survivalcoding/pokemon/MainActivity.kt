@@ -1,6 +1,7 @@
 package com.survivalcoding.pokemon
 
 import android.os.Bundle
+import android.os.PersistableBundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -15,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.survivalcoding.pokemon.presentation.component.BigButton
+import com.survivalcoding.pokemon.presentation.component.Counter
 import com.survivalcoding.pokemon.presentation.component.Greeting
 import com.survivalcoding.pokemon.ui.theme.PokemonTheme
 
@@ -28,13 +30,6 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                BigButton(
-                    modifier = Modifier.padding(24.dp),
-                    text = "Big Button",
-                    onClick = {
-
-                    }
-                )
             }
         }
     }
