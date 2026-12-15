@@ -57,15 +57,4 @@ class PokemonViewModel(
 //            }
 //        }
     }
-
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val repository = (this[APPLICATION_KEY] as PokemonApp).pokemonRepository
-                PokemonViewModel(
-                    pokemonRepository = repository
-                )
-            }
-        }
-    }
 }

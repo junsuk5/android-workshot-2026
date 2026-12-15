@@ -10,14 +10,13 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.survivalcoding.pokemon.data.model.Pokemon
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun PokemonRoot(
     modifier: Modifier = Modifier,
     onPokemonClick: (Pokemon) -> Unit = {},
-    viewModel: PokemonViewModel = viewModel(
-        factory = PokemonViewModel.Factory,
-    ),
+    viewModel: PokemonViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 

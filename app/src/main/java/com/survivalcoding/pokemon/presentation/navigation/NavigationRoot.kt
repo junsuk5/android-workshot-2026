@@ -8,7 +8,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.survivalcoding.pokemon.presentation.pokemon.PokemonRoot
-import com.survivalcoding.pokemon.presentation.pokemon_detail.PokemonDetailScreen
+import com.survivalcoding.pokemon.presentation.pokemon_detail.PokemonDetailRoot
 
 @Composable
 fun NavigationRoot(
@@ -30,19 +30,13 @@ fun NavigationRoot(
             entry<Route.PokemonList> {
                 PokemonRoot(
                     onPokemonClick = { pokemon ->
-                        backStack.add(
-                            Route.PokemonDetail(
-                                name = pokemon.name,
-                                imageUrl = pokemon.imageUrl,
-                            )
-                        )
+                        backStack.add(Route.PokemonDetail(name = pokemon.name))
                     },
                 )
             }
             entry<Route.PokemonDetail> { key ->
-                PokemonDetailScreen(
+                PokemonDetailRoot(
                     name = key.name,
-                    imageUrl = key.imageUrl,
                     onBackClick = { backStack.removeLastOrNull() },
                 )
             }
