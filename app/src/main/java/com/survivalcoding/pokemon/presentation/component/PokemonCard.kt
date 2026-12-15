@@ -33,7 +33,6 @@ fun PokemonCard(
 ) {
     Box(
         modifier = Modifier
-            .height(150.dp)
             .aspectRatio(1f)
             .clip(RoundedCornerShape(10.dp))
     ) {
