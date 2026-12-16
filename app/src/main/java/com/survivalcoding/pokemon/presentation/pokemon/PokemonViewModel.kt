@@ -2,8 +2,12 @@ package com.survivalcoding.pokemon.presentation.pokemon
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.survivalcoding.pokemon.data.core.NetworkError
+import com.survivalcoding.pokemon.data.core.Result
 import com.survivalcoding.pokemon.data.repository.PokemonRepository
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -13,6 +17,9 @@ class PokemonViewModel(
 ) : ViewModel() {
     private val _state = MutableStateFlow(PokemonState())
     val state = _state.asStateFlow()
+
+    private val _event = MutableSharedFlow<PokemonEvent>()
+    val event = _event.asSharedFlow()
 
     // 초기화 후 실행
     init {
@@ -29,6 +36,25 @@ class PokemonViewModel(
 
     private fun onSearchClick() {
         // 검색 기능
+        viewModelScope.launch {
+            val result = pokemonRepository.getPokemon(state.value.query)
+            when (result) {
+                is Result.Error -> {
+                    val message = when (result.error) {
+                        NetworkError.NO_INTERNET -> "인터넷 연결 확인"
+                        NetworkError.SERVER_ERROR -> "서버 에러"
+                        NetworkError.CLIENT_ERROR -> "클라이언트 에러"
+                        NetworkError.TIMEOUT -> "타임아웃"
+                        NetworkError.UNKNOWN -> "알 수 없는 에러"
+                    }
+                    _event.emit(PokemonEvent.ShowSnack(message))
+                }
+
+                is Result.Success -> {
+                    _event.emit(PokemonEvent.NavigateDetail(result.data))
+                }
+            }
+        }
     }
 
     private fun onChangeQuery(query: String) {
