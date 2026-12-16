@@ -1,15 +1,10 @@
 package com.survivalcoding.pokemon.presentation.pokemon_detail
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.survivalcoding.pokemon.PokemonApp
-import com.survivalcoding.pokemon.data.core.NetworkError
-import com.survivalcoding.pokemon.data.core.Result
-import com.survivalcoding.pokemon.data.repository.PokemonRepository
+import com.survivalcoding.pokemon.core.NetworkError
+import com.survivalcoding.pokemon.core.Result
+import com.survivalcoding.pokemon.domain.repository.PokemonRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update

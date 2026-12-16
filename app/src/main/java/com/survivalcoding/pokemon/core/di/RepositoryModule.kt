@@ -1,6 +1,6 @@
-package com.survivalcoding.pokemon.data.core.di
+package com.survivalcoding.pokemon.core.di
 
-import com.survivalcoding.pokemon.data.repository.PokemonRepository
+import com.survivalcoding.pokemon.domain.repository.PokemonRepository
 import com.survivalcoding.pokemon.data.repository.PokemonRepositoryImpl
 import org.koin.dsl.module
 

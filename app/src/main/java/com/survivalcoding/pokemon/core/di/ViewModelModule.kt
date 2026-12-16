@@ -1,4 +1,4 @@
-package com.survivalcoding.pokemon.data.core.di
+package com.survivalcoding.pokemon.core.di
 
 import com.survivalcoding.pokemon.presentation.pokemon.PokemonViewModel
 import com.survivalcoding.pokemon.presentation.pokemon_detail.PokemonDetailViewModel

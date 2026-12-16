@@ -20,7 +20,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.survivalcoding.pokemon.data.model.Pokemon
+import com.survivalcoding.pokemon.domain.model.Pokemon
 import com.survivalcoding.pokemon.presentation.component.PokemonCard
 
 @Composable

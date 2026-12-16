@@ -2,8 +2,8 @@ package com.survivalcoding.pokemon.data.repository
 
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
-import com.survivalcoding.pokemon.data.core.NetworkError
-import com.survivalcoding.pokemon.data.core.Result
+import com.survivalcoding.pokemon.core.NetworkError
+import com.survivalcoding.pokemon.core.Result
 import com.survivalcoding.pokemon.data.data_source.ErrorPokemonDataSource
 import com.survivalcoding.pokemon.data.data_source.FakePokemonDataSource
 import com.survivalcoding.pokemon.data.data_source.StatusCodePokemonDataSource

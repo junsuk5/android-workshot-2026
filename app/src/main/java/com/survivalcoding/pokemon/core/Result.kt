@@ -1,4 +1,4 @@
-package com.survivalcoding.pokemon.data.core
+package com.survivalcoding.pokemon.core
 
 /**
  * 성공(데이터) 또는 실패(에러) 중 하나를 담는 결과 타입.

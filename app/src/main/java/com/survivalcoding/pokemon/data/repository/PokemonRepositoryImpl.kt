@@ -1,10 +1,11 @@
 package com.survivalcoding.pokemon.data.repository
 
-import com.survivalcoding.pokemon.data.core.NetworkError
-import com.survivalcoding.pokemon.data.core.Result
+import com.survivalcoding.pokemon.core.NetworkError
+import com.survivalcoding.pokemon.core.Result
 import com.survivalcoding.pokemon.data.data_source.PokemonDataSource
 import com.survivalcoding.pokemon.data.mapper.toModel
-import com.survivalcoding.pokemon.data.model.Pokemon
+import com.survivalcoding.pokemon.domain.model.Pokemon
+import com.survivalcoding.pokemon.domain.repository.PokemonRepository
 import kotlinx.coroutines.TimeoutCancellationException
 import java.net.SocketException
 

@@ -1,4 +1,4 @@
-package com.survivalcoding.pokemon.data.core
+package com.survivalcoding.pokemon.core
 
 enum class NetworkError {
     NO_INTERNET,    // SocketException

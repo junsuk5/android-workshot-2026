@@ -2,9 +2,10 @@ package com.survivalcoding.pokemon.presentation.pokemon
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.survivalcoding.pokemon.data.core.NetworkError
-import com.survivalcoding.pokemon.data.core.Result
-import com.survivalcoding.pokemon.data.repository.PokemonRepository
+import com.survivalcoding.pokemon.core.NetworkError
+import com.survivalcoding.pokemon.core.Result
+import com.survivalcoding.pokemon.domain.repository.PokemonRepository
+import com.survivalcoding.pokemon.domain.use_case.GetPokemonsUseCase
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -14,6 +15,7 @@ import kotlinx.coroutines.launch
 
 class PokemonViewModel(
     private val pokemonRepository: PokemonRepository,
+    private val getPokemonsUseCase: GetPokemonsUseCase,
 ) : ViewModel() {
     private val _state = MutableStateFlow(PokemonState())
     val state = _state.asStateFlow()
@@ -71,12 +73,25 @@ class PokemonViewModel(
                 )
             }
 
-            val pokemons = pokemonRepository.getPokemons()
-            _state.update {
-                it.copy(
-                    pokemons = pokemons,
-                    isLoading = false,
-                )
+            val result = getPokemonsUseCase.execute()
+            when (result) {
+                is Result.Error -> {
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                        )
+                    }
+                    _event.emit(PokemonEvent.ShowSnack(result.error))
+                }
+
+                is Result.Success -> {
+                    _state.update {
+                        it.copy(
+                            pokemons = result.data,
+                            isLoading = false,
+                        )
+                    }
+                }
             }
         }
     }

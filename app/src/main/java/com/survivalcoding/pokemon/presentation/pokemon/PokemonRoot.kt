@@ -15,7 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.survivalcoding.pokemon.data.model.Pokemon
+import com.survivalcoding.pokemon.domain.model.Pokemon
 import org.koin.androidx.compose.koinViewModel
 
 @Composable

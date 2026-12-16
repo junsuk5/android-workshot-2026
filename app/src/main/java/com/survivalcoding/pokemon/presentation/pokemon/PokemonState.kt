@@ -1,6 +1,6 @@
 package com.survivalcoding.pokemon.presentation.pokemon
 
-import com.survivalcoding.pokemon.data.model.Pokemon
+import com.survivalcoding.pokemon.domain.model.Pokemon
 
 data class PokemonState(
     val pokemons: List<Pokemon> = emptyList(),
