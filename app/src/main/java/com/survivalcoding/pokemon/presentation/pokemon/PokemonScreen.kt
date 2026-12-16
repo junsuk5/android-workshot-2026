@@ -27,9 +27,7 @@ import com.survivalcoding.pokemon.presentation.component.PokemonCard
 fun PokemonScreen(
     modifier: Modifier = Modifier,
     state: PokemonState,
-    onPokemonClick: (Pokemon) -> Unit = {},
-    onChangeQuery: (String) -> Unit = {},
-    onSearchClick: () -> Unit = {},
+    onAction: (PokemonAction) -> Unit = {},
 ) {
     Box(
         modifier = modifier
@@ -45,13 +43,13 @@ fun PokemonScreen(
                     label = { Text("Label") },
                     value = state.query,
                     onValueChange = {
-                        onChangeQuery(it)
+                        onAction(PokemonAction.OnChangeQuery(it))
                     }
                 )
 
                 Button(
                     onClick = {
-                        onSearchClick()
+                        onAction(PokemonAction.OnSearchClick)
                     }
                 ) {
                     Text("검색")
@@ -70,7 +68,7 @@ fun PokemonScreen(
                 ) {
                     PokemonCard(
                         pokemon = it,
-                        onClick = { onPokemonClick(it) },
+                        onClick = { onAction(PokemonAction.OnPokemonClick(it)) },
                     )
                 }
             }

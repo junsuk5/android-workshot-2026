@@ -1,12 +1,7 @@
 package com.survivalcoding.pokemon.presentation.pokemon
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.survivalcoding.pokemon.PokemonApp
 import com.survivalcoding.pokemon.data.repository.PokemonRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,17 +19,25 @@ class PokemonViewModel(
         fetchPokemons()
     }
 
-    fun onSearchClick() {
+    fun onAction(action: PokemonAction) {
+        when (action) {
+            is PokemonAction.OnChangeQuery -> onChangeQuery(action.query)
+            is PokemonAction.OnPokemonClick -> {}
+            PokemonAction.OnSearchClick -> onSearchClick()
+        }
+    }
+
+    private fun onSearchClick() {
         // 검색 기능
     }
 
-    fun onChangeQuery(query: String) {
+    private fun onChangeQuery(query: String) {
         _state.update {
             it.copy(query = query)
         }
     }
 
-    fun fetchPokemons() {
+    private fun fetchPokemons() {
         viewModelScope.launch {
             _state.update {
                 it.copy(

@@ -28,9 +28,13 @@ fun PokemonRoot(
         } else {
             PokemonScreen(
                 state = state,
-                onPokemonClick = onPokemonClick,
-                onChangeQuery = viewModel::onChangeQuery,
-                onSearchClick = viewModel::onSearchClick
+                onAction = { action ->
+                    if (action is PokemonAction.OnPokemonClick) {
+                        onPokemonClick(action.pokemon)
+                    }
+
+                    viewModel.onAction(action)
+                }
             )
         }
     }
