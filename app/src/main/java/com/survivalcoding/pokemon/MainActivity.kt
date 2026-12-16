@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import com.survivalcoding.pokemon.presentation.navigation.NavigationRoot
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

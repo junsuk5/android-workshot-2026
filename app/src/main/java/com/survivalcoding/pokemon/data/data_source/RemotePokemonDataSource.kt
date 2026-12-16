@@ -49,7 +49,7 @@ class RemotePokemonDataSource(
     }
 
     override suspend fun getPokemons(): Response<PokemonListResponse> {
-        val response = client.get("$BASE_URL/pokemon?limit20")
+        val response = client.get("$BASE_URL/pokemon?limit=20")
 
         val body = if (response.status.isSuccess()) {
             json.decodeFromString<PokemonListResponse>(response.bodyAsText())
