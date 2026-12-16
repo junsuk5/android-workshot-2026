@@ -24,6 +24,16 @@ class PokemonViewModel(
         fetchPokemons()
     }
 
+    fun onSearchClick() {
+        // 검색 기능
+    }
+
+    fun onChangeQuery(query: String) {
+        _state.update {
+            it.copy(query = query)
+        }
+    }
+
     fun fetchPokemons() {
         viewModelScope.launch {
             _state.update {

@@ -10,13 +10,14 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
 fun PokemonDetailRoot(
     name: String,
     modifier: Modifier = Modifier,
     onBackClick: () -> Unit = {},
-    viewModel: PokemonDetailViewModel = koinViewModel(),
+    viewModel: PokemonDetailViewModel = koinViewModel { parametersOf(name) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 

@@ -8,7 +8,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.survivalcoding.pokemon.data.model.Pokemon
 import org.koin.androidx.compose.koinViewModel
 
@@ -28,8 +27,10 @@ fun PokemonRoot(
             Text("로딩 중...")
         } else {
             PokemonScreen(
-                pokemons = state.pokemons,
+                state = state,
                 onPokemonClick = onPokemonClick,
+                onChangeQuery = viewModel::onChangeQuery,
+                onSearchClick = viewModel::onSearchClick
             )
         }
     }
